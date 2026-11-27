@@ -1,23 +1,88 @@
 # Dispatch Replay Lab
 
-A small C++ simulator that replays ride requests and compares dispatch policies using reproducible scenarios.
+A small, deterministic C++17 simulator for replaying ride requests on a 2D grid and comparing dispatch policies.
 
-## Goal
+This repository currently implements **milestone 1 only**: the simulator, command-line interface, example input, and correctness tests. Python evaluation, performance benchmarking, profiling, figures, and CI belong to later milestones and are intentionally not included yet.
 
-Measure how dispatch choices affect simulated passenger wait times and how quickly the engine processes requests.
+## Build and test
 
-## Initial scope
+The only build requirements are CMake 3.16 or newer and a C++17 compiler.
 
-- Vehicles and requests move on a 2D grid.
-- Time is measured in whole seconds.
-- Requests arrive at specified times.
-- Vehicles become available after completing a trip.
-- Compare first-available and nearest-available vehicle assignment.
-- Use Python to calculate metrics and produce a comparison figure.
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
-## First design decisions to make
+Run the example with either policy:
 
-- How is travel time calculated from grid distance?
-- What happens when events occur at the same time?
-- How are equal-distance vehicles handled?
-- What happens to requests still waiting at the end?
+```sh
+./build/dispatch_sim --scenario examples/small.scenario --policy first-available
+./build/dispatch_sim --scenario examples/small.scenario --policy nearest-available
+```
+
+Results are emitted as JSON on standard output. Diagnostics go to standard error, and invalid arguments or scenarios return a nonzero exit status.
+
+## Scenario format
+
+Scenarios are line-oriented CSV files. Blank lines and lines beginning with `#` are ignored. Whitespace around fields is ignored.
+
+```text
+grid,10,8
+end_time,30
+vehicle,v1,0,0
+vehicle,v2,9,7
+request,r1,0,2,1,5,1
+request,r2,4,8,6,3,2
+```
+
+Each file contains exactly one `grid,width,height` record and one `end_time,seconds` record, followed by any number of:
+
+- `vehicle,id,x,y`
+- `request,id,time,pickup_x,pickup_y,dropoff_x,dropoff_y`
+
+All numeric fields are nonnegative integers. Grid dimensions must be positive, coordinates must lie inside the zero-based grid, and request times must not exceed `end_time`. IDs must match `[A-Za-z0-9_.-]+` and be unique within their record type.
+
+## Output interface
+
+The CLI writes one JSON object with this shape:
+
+```json
+{
+  "policy": "nearest-available",
+  "end_time": 30,
+  "vehicles": [
+    {"vehicle_id": "v1"},
+    {"vehicle_id": "v2"}
+  ],
+  "requests": [
+    {
+      "request_id": "r1",
+      "vehicle_id": "v1",
+      "request_time": 0,
+      "assignment_time": 0,
+      "pickup_time": 3,
+      "completion_time": 6
+    },
+    {
+      "request_id": "r2",
+      "vehicle_id": null,
+      "request_time": 4,
+      "assignment_time": null,
+      "pickup_time": null,
+      "completion_time": null
+    }
+  ]
+}
+```
+
+There is one request object per input request, sorted by `(request_time, request_id)`, and one vehicle object per input vehicle, sorted by ID. An unserved request has `null` for its vehicle and all three event times. This gives milestone 2 the complete fleet, assignment intervals, passenger wait (`pickup_time - request_time`), completed/unserved counts, and the data needed to define utilization over the replay horizon.
+
+See [docs/design.md](docs/design.md) for event ordering, policy tie breaks, and model limitations.
+
+## Roadmap
+
+1. **Complete:** deterministic C++ simulator and correctness tests.
+2. Python evaluation of fixed-seed scenarios and operational metrics.
+3. Reproducible performance benchmarks and profiling.
+4. CI, a results figure, and a polished final README.
