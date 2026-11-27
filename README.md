@@ -2,7 +2,7 @@
 
 A small, deterministic C++17 simulator for replaying ride requests on a 2D grid and comparing dispatch policies.
 
-This repository currently implements **milestones 1 and 2**: the simulator, command-line interface, correctness tests, and a reproducible fixed-seed Python policy evaluation. Performance benchmarking, profiling, figures, and CI belong to later milestones and are intentionally not included yet.
+This repository currently implements **milestones 1 through 3**: the simulator, command-line interface, correctness tests, reproducible fixed-seed policy evaluation, and release-mode performance benchmarks with profiling. Figures and CI belong to milestone 4 and are intentionally not included yet.
 
 ## Build and test
 
@@ -104,9 +104,21 @@ python3 -m unittest discover -s tests/python -v
 
 See [docs/evaluation.md](docs/evaluation.md) for scenario assumptions, metric definitions, empty-group handling, regression thresholds, and limitations.
 
+## Performance benchmarks
+
+Milestone 3 adds deterministic 1,000-, 10,000-, and 50,000-request workloads, repeated end-to-end wall-clock measurements, output validation, and recorded build/machine metadata:
+
+```sh
+cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release --parallel
+python3 scripts/run_benchmarks.py --simulator build-release/dispatch_sim
+```
+
+See [docs/performance.md](docs/performance.md) for measured results, the `sample` profile, the waiting-queue optimization, reproduction details, and limitations. Benchmark-generated scenarios and release build products are intentionally untracked.
+
 ## Roadmap
 
 1. **Complete:** deterministic C++ simulator and correctness tests.
 2. **Complete:** Python evaluation of fixed-seed scenarios and operational metrics.
-3. Reproducible performance benchmarks and profiling.
+3. **Complete:** reproducible performance benchmarks and profiling.
 4. CI, a results figure, and a polished final README.
