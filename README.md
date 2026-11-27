@@ -2,7 +2,7 @@
 
 A small, deterministic C++17 simulator for replaying ride requests on a 2D grid and comparing dispatch policies.
 
-This repository currently implements **milestone 1 only**: the simulator, command-line interface, example input, and correctness tests. Python evaluation, performance benchmarking, profiling, figures, and CI belong to later milestones and are intentionally not included yet.
+This repository currently implements **milestones 1 and 2**: the simulator, command-line interface, correctness tests, and a reproducible fixed-seed Python policy evaluation. Performance benchmarking, profiling, figures, and CI belong to later milestones and are intentionally not included yet.
 
 ## Build and test
 
@@ -80,9 +80,33 @@ There is one request object per input request, sorted by `(request_time, request
 
 See [docs/design.md](docs/design.md) for event ordering, policy tie breaks, and model limitations.
 
+## Fixed-seed policy evaluation
+
+After building the simulator, generate the milestone 2 scenarios and comparison reports with:
+
+```sh
+python3 scripts/run_evaluation.py \
+  --simulator build/dispatch_sim \
+  --scenario-dir scenarios/evaluation \
+  --output-dir results/milestone2
+```
+
+The pipeline requires Python 3.9 or newer and uses only the standard library. It runs balanced, clustered, and overloaded demand through both policies and writes:
+
+- `results/milestone2/results.json`: complete machine-readable metrics and threshold comparisons;
+- `results/milestone2/report.md`: a concise human-readable summary.
+
+Run its tests with:
+
+```sh
+python3 -m unittest discover -s tests/python -v
+```
+
+See [docs/evaluation.md](docs/evaluation.md) for scenario assumptions, metric definitions, empty-group handling, regression thresholds, and limitations.
+
 ## Roadmap
 
 1. **Complete:** deterministic C++ simulator and correctness tests.
-2. Python evaluation of fixed-seed scenarios and operational metrics.
+2. **Complete:** Python evaluation of fixed-seed scenarios and operational metrics.
 3. Reproducible performance benchmarks and profiling.
 4. CI, a results figure, and a polished final README.
