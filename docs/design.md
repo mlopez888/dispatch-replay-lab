@@ -18,7 +18,7 @@ pickup_time = t + distance(vehicle_position, pickup)
 completion_time = pickup_time + distance(pickup, dropoff)
 ```
 
-Coordinates, scenario times, distances, and emitted event times use signed 64-bit integers. Manhattan distance and event-time addition are checked before they are stored. If a required distance or pickup/completion time is greater than `INT64_MAX`, simulation stops with a nonzero exit status and a descriptive error; values are never wrapped, saturated, or emitted partially. Existing inputs within range retain the same output.
+Coordinates, scenario times, selected-trip distances, and emitted event times use signed 64-bit integers. Manhattan distance and event-time addition are checked before they are stored. Nearest-available ranks all candidate distances with a wider overflow-safe magnitude, so an unchosen far vehicle does not invalidate an otherwise representable assignment. If the chosen pickup/trip distance or pickup/completion time is greater than `INT64_MAX`, simulation stops with a nonzero exit status and a descriptive error; values are never wrapped, saturated, or emitted partially. Existing inputs within range retain the same output.
 
 The simulator processes dispatch events only through the inclusive `end_time`. A trip assigned on or before that boundary is retained with its actual pickup and completion times, even when they are later than `end_time`. Requests still queued after the final event are unserved.
 

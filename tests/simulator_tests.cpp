@@ -174,6 +174,19 @@ void overflowing_manhattan_distance_is_rejected() {
     }
 }
 
+void unchosen_extreme_vehicle_does_not_abort_nearest_policy() {
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    dispatch::Scenario scenario{maximum, maximum, 0,
+                                {{"near", {1, 0}}, {"very-far", {maximum - 1, maximum - 1}}},
+                                {{"ride", 0, {0, 0}, {0, 0}}}};
+    const auto result = dispatch::simulate(scenario, dispatch::Policy::NearestAvailable);
+    check(request(result, "ride").vehicle_id == "near",
+          "nearest policy ignores an unrepresentable distance when a nearby vehicle wins");
+    check(request(result, "ride").pickup_time == 1 &&
+              request(result, "ride").completion_time == 1,
+          "chosen nearby trip retains representable event times");
+}
+
 }  // namespace
 
 int main() {
@@ -188,6 +201,7 @@ int main() {
     maximum_event_time_is_representable();
     overflowing_event_time_is_rejected();
     overflowing_manhattan_distance_is_rejected();
+    unchosen_extreme_vehicle_does_not_abort_nearest_policy();
     if (failures != 0) {
         std::cerr << failures << " check(s) failed\n";
         return EXIT_FAILURE;

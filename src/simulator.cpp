@@ -17,14 +17,34 @@ std::uint64_t absolute_difference(std::int64_t left, std::int64_t right) {
     return static_cast<std::uint64_t>(right) - static_cast<std::uint64_t>(left);
 }
 
-std::int64_t distance(Point left, Point right) {
+struct DistanceMagnitude {
+    bool carry{};
+    std::uint64_t low{};
+};
+
+bool operator<(DistanceMagnitude left, DistanceMagnitude right) {
+    if (left.carry != right.carry) return !left.carry;
+    return left.low < right.low;
+}
+
+bool operator==(DistanceMagnitude left, DistanceMagnitude right) {
+    return left.carry == right.carry && left.low == right.low;
+}
+
+DistanceMagnitude distance_magnitude(Point left, Point right) {
     const auto x_distance = absolute_difference(left.x, right.x);
     const auto y_distance = absolute_difference(left.y, right.y);
+    const auto low = x_distance + y_distance;
+    return {low < x_distance, low};
+}
+
+std::int64_t distance(Point left, Point right) {
+    const auto magnitude = distance_magnitude(left, right);
     const auto maximum = static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
-    if (x_distance > maximum || y_distance > maximum || x_distance > maximum - y_distance) {
+    if (magnitude.carry || magnitude.low > maximum) {
         throw std::overflow_error("Manhattan distance exceeds the supported 64-bit range");
     }
-    return static_cast<std::int64_t>(x_distance + y_distance);
+    return static_cast<std::int64_t>(magnitude.low);
 }
 
 std::int64_t add_time(std::int64_t time, std::int64_t travel_time) {
@@ -144,8 +164,8 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
                         chosen = it;
                     }
                 } else {
-                    const std::int64_t candidate_distance = distance(it->location, request.pickup);
-                    const std::int64_t chosen_distance = distance(chosen->location, request.pickup);
+                    const auto candidate_distance = distance_magnitude(it->location, request.pickup);
+                    const auto chosen_distance = distance_magnitude(chosen->location, request.pickup);
                     if (candidate_distance < chosen_distance ||
                         (candidate_distance == chosen_distance && it->id < chosen->id)) {
                         chosen = it;
