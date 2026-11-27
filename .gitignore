@@ -1,5 +1,6 @@
 /build/
 /build-release/
 /benchmarks/generated/
+/results/local/
 __pycache__/
 *.py[cod]

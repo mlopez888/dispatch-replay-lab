@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">Dispatch policy outcomes and measured queue optimization</title>
+<desc id="desc">Passenger wait and request outcomes for three fixed-seed scenarios, plus before and after runtime for a fifty-thousand request benchmark.</desc>
+<rect width="1200" height="720" fill="#FFFFFF"/>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#172033}.title{font-size:28px;font-weight:600}.subtitle{font-size:15px;fill:#526176}.panel{font-size:19px;font-weight:600}.label{font-size:14px}.small{font-size:12px;fill:#526176}.value{font-size:13px;font-weight:600}.axis{stroke:#CBD5E1;stroke-width:1}.divider{stroke:#E2E8F0;stroke-width:1}.median{fill:#FFFFFF;stroke:#172033;stroke-width:2}</style>
+<text class="title" x="48" y="48">Dispatch outcomes and measured performance</text>
+<text class="subtitle" x="48" y="74">Fixed-seed model results on the left; end-to-end CLI wall-clock measurements on the right</text>
+<text class="panel" x="48" y="116">Passenger wait and request status</text>
+<text class="small" x="48" y="140">Bar = p95 wait; dot = median wait. Waits use assigned requests only.</text>
+<rect x="48" y="154" width="14" height="14" rx="2" fill="#D97706"/><text class="label" x="68" y="166">First available</text>
+<rect x="190" y="154" width="14" height="14" rx="2" fill="#2563EB"/><text class="label" x="210" y="166">Nearest available</text>
+<circle class="median" cx="365" cy="161" r="5"/><text class="label" x="376" y="166">Median wait</text>
+<text class="panel" x="48" y="202">Balanced</text>
+<line class="axis" x1="205" y1="214" x2="590" y2="214"/>
+<text class="label" x="48" y="246">First available</text>
+<rect x="205" y="229" width="134.75" height="24" rx="3" fill="#D97706" opacity="0.88"/>
+<circle class="median" cx="282.00" cy="241" r="5"/>
+<text class="value" x="602" y="246">median 20 s · p95 35 s</text>
+<text class="label" x="48" y="283">Nearest available</text>
+<rect x="205" y="266" width="92.40" height="24" rx="3" fill="#2563EB" opacity="0.88"/>
+<circle class="median" cx="253.12" cy="278" r="5"/>
+<text class="value" x="602" y="283">median 12.5 s · p95 24 s</text>
+<text class="small" x="205" y="310">Both: 28 assigned · 22 completed by horizon · 6 complete later · 2 unserved</text>
+<text class="panel" x="48" y="344">Clustered</text>
+<line class="axis" x1="205" y1="356" x2="590" y2="356"/>
+<text class="label" x="48" y="388">First available</text>
+<rect x="205" y="371" width="88.55" height="24" rx="3" fill="#D97706" opacity="0.88"/>
+<circle class="median" cx="228.10" cy="383" r="5"/>
+<text class="value" x="602" y="388">median 6 s · p95 23 s</text>
+<text class="label" x="48" y="425">Nearest available</text>
+<rect x="205" y="408" width="88.55" height="24" rx="3" fill="#2563EB" opacity="0.88"/>
+<circle class="median" cx="220.40" cy="420" r="5"/>
+<text class="value" x="602" y="425">median 4 s · p95 23 s</text>
+<text class="small" x="205" y="452">Both: 36 assigned · 31 completed by horizon · 5 complete later · 0 unserved</text>
+<text class="panel" x="48" y="486">Overloaded</text>
+<line class="axis" x1="205" y1="498" x2="590" y2="498"/>
+<text class="label" x="48" y="530">First available</text>
+<rect x="205" y="513" width="346.50" height="24" rx="3" fill="#D97706" opacity="0.88"/>
+<circle class="median" cx="401.35" cy="525" r="5"/>
+<text class="value" x="602" y="530">median 51 s · p95 90 s</text>
+<text class="label" x="48" y="567">Nearest available</text>
+<rect x="205" y="550" width="354.20" height="24" rx="3" fill="#2563EB" opacity="0.88"/>
+<circle class="median" cx="397.50" cy="562" r="5"/>
+<text class="value" x="602" y="567">median 50 s · p95 92 s</text>
+<text class="small" x="205" y="594">Both: 10 assigned · 7 completed by horizon · 3 complete later · 40 unserved</text>
+<line class="divider" x1="48" y1="670" x2="1152" y2="670"/>
+<text class="panel" x="48" y="716">Queue optimization</text>
+<text class="small" x="48" y="740">Median wall-clock runtime · 50,000 requests · 100 vehicles</text>
+<text class="panel" x="48" y="786">First available</text>
+<rect x="48" y="808" width="450.85" height="30" rx="3" fill="#94A3B8"/>
+<text class="value" x="56" y="828" fill="#172033">Before · 303.6 ms</text>
+<rect x="48" y="848" width="192.43" height="30" rx="3" fill="#16A34A"/>
+<text class="value" x="56" y="868" fill="#FFFFFF">After · 129.6 ms</text>
+<text class="value" x="48" y="902">57.3% lower median runtime</text>
+<text class="panel" x="620" y="786">Nearest available</text>
+<rect x="620" y="808" width="450.30" height="30" rx="3" fill="#94A3B8"/>
+<text class="value" x="628" y="828" fill="#172033">Before · 303.3 ms</text>
+<rect x="620" y="848" width="193.23" height="30" rx="3" fill="#16A34A"/>
+<text class="value" x="628" y="868" fill="#FFFFFF">After · 130.1 ms</text>
+<text class="value" x="620" y="902">57.1% lower median runtime</text>
+<line class="divider" x1="48" y1="1000" x2="1152" y2="1000"/>
+<text class="small" x="48" y="1026">Apple M2 · 24 GB · Apple clang version 16.0.0</text>
+<text class="small" x="48" y="1048">Release build · -O3 -DNDEBUG · 1 warmup + 5 measured runs</text>
+<line class="divider" x1="48" y1="1080" x2="1152" y2="1080"/>
+<text class="small" x="48" y="1110">Model seconds are not wall-clock seconds. Assigned requests may be picked up or completed after the replay horizon.</text>
+<text class="small" x="48" y="1134">Sources: results/milestone2/results.json and results/milestone3/{baseline,benchmarks}.json</text>
+</svg>

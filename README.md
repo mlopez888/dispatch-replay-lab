@@ -1,31 +1,43 @@
 # Dispatch Replay Lab
 
-A small, deterministic C++17 simulator for replaying ride requests on a 2D grid and comparing dispatch policies.
+[![CI](https://github.com/mlopez888/dispatch-replay-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mlopez888/dispatch-replay-lab/actions/workflows/ci.yml)
 
-This repository currently implements **milestones 1 through 3**: the simulator, command-line interface, correctness tests, reproducible fixed-seed policy evaluation, and release-mode performance benchmarks with profiling. Figures and CI belong to milestone 4 and are intentionally not included yet.
+A deterministic C++17 ride-dispatch simulator with reproducible policy evaluation and performance analysis. It replays timestamped requests on a 2D grid, compares first-available and nearest-available dispatch, emits machine-readable JSON, and keeps simulated service metrics separate from wall-clock engine performance.
+
+![Dispatch policy outcomes and measured performance](docs/results-figure.svg)
+
+## What the results show
+
+- On the fixed-seed balanced scenario, nearest-available reduced median passenger wait from **20.0 s to 12.5 s** and p95 wait from **35 s to 24 s**. Both policies left **2 requests unserved**, so the wait comparison uses equal assigned populations.
+- Under overload, both policies left **40 of 50 requests unserved**. Their reported waits—median 51 s / p95 90 s for first-available and median 50 s / p95 92 s for nearest-available—cover only the 10 assigned requests and must be read with the unserved count.
+- Profiling found repeated front deletion from the waiting vector in 96.1% of sampled main-thread stacks. Replacing it with a deque preserved byte-identical output. On the synthetic 50,000-request, 100-vehicle burst workload, median end-to-end runtime changed from **303.6 ms to 129.6 ms** for first-available and **303.3 ms to 130.1 ms** for nearest-available.
+
+Performance measurements used a CMake Release build (`-O3 -DNDEBUG`), Apple Clang 16, and five measured runs after one warmup on an Apple M2 MacBook Air with 24 GB RAM. They include process startup, parsing, simulation, and JSON serialization; they are not cross-machine claims. See [the performance report](docs/performance.md) for samples, variability, seeds, and limitations.
 
 ## Build and test
 
-The only build requirements are CMake 3.16 or newer and a C++17 compiler.
+Requirements: CMake 3.16+, a C++17 compiler, and Python 3.9+ using only the standard library.
 
 ```sh
-cmake -S . -B build
-cmake --build build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
 ctest --test-dir build --output-on-failure
+python3 -m unittest discover -s tests/python -v
 ```
 
-Run the example with either policy:
+CI runs the same C++ and Python test suites on a clean Ubuntu runner. It does not enforce machine-dependent speed thresholds.
+
+## Replay a scenario
 
 ```sh
-./build/dispatch_sim --scenario examples/small.scenario --policy first-available
-./build/dispatch_sim --scenario examples/small.scenario --policy nearest-available
+./build/dispatch_sim \
+  --scenario examples/small.scenario \
+  --policy nearest-available
 ```
 
-Results are emitted as JSON on standard output. Diagnostics go to standard error, and invalid arguments or scenarios return a nonzero exit status.
+Use `first-available` for the other policy. The CLI prints deterministic JSON containing every request and vehicle ID plus request, assignment, pickup, and completion times. Invalid input is reported on standard error with a nonzero exit status.
 
-## Scenario format
-
-Scenarios are line-oriented CSV files. Blank lines and lines beginning with `#` are ignored. Whitespace around fields is ignored.
+The line-oriented scenario format is intentionally small:
 
 ```text
 grid,10,8
@@ -36,89 +48,87 @@ request,r1,0,2,1,5,1
 request,r2,4,8,6,3,2
 ```
 
-Each file contains exactly one `grid,width,height` record and one `end_time,seconds` record, followed by any number of:
+Travel time is Manhattan distance at one grid cell per simulated second. Full ordering and tie rules are in [the simulator design](docs/design.md).
 
-- `vehicle,id,x,y`
-- `request,id,time,pickup_x,pickup_y,dropoff_x,dropoff_y`
+## Understand request status
 
-All numeric fields are nonnegative integers. Grid dimensions must be positive, coordinates must lie inside the zero-based grid, and request times must not exceed `end_time`. IDs must match `[A-Za-z0-9_.-]+` and be unique within their record type.
+These states are deliberately distinct:
 
-## Output interface
+1. A request **arrives** at `request_time`.
+2. It is **assigned** to a vehicle at `assignment_time`, always no later than the inclusive `end_time`.
+3. The vehicle reaches the passenger at `pickup_time`; passenger wait is `pickup_time - request_time`.
+4. The trip **completes** at `completion_time`.
 
-The CLI writes one JSON object with this shape:
+Pickup and completion may occur after `end_time` for work assigned by the horizon. “Completed by horizon” means `completion_time <= end_time`; “completes later” means an assignment exists but completion is later. An **unserved** request has no assignment by the horizon and uses JSON `null` for vehicle, assignment, pickup, and completion.
 
-```json
-{
-  "policy": "nearest-available",
-  "end_time": 30,
-  "vehicles": [
-    {"vehicle_id": "v1"},
-    {"vehicle_id": "v2"}
-  ],
-  "requests": [
-    {
-      "request_id": "r1",
-      "vehicle_id": "v1",
-      "request_time": 0,
-      "assignment_time": 0,
-      "pickup_time": 3,
-      "completion_time": 6
-    },
-    {
-      "request_id": "r2",
-      "vehicle_id": null,
-      "request_time": 4,
-      "assignment_time": null,
-      "pickup_time": null,
-      "completion_time": null
-    }
-  ]
-}
-```
+Wait statistics cover assigned requests only. Always interpret them alongside assigned and unserved counts, especially under overload. [Evaluation definitions](docs/evaluation.md) document median, nearest-rank p95, completion, and utilization precisely.
 
-There is one request object per input request, sorted by `(request_time, request_id)`, and one vehicle object per input vehicle, sorted by ID. An unserved request has `null` for its vehicle and all three event times. This gives milestone 2 the complete fleet, assignment intervals, passenger wait (`pickup_time - request_time`), completed/unserved counts, and the data needed to define utilization over the replay horizon.
-
-See [docs/design.md](docs/design.md) for event ordering, policy tie breaks, and model limitations.
-
-## Fixed-seed policy evaluation
-
-After building the simulator, generate the milestone 2 scenarios and comparison reports with:
+## Reproduce policy evaluation
 
 ```sh
 python3 scripts/run_evaluation.py \
   --simulator build/dispatch_sim \
-  --scenario-dir scenarios/evaluation \
-  --output-dir results/milestone2
+  --scenario-dir results/local/evaluation-scenarios \
+  --output-dir results/local/evaluation
 ```
 
-The pipeline requires Python 3.9 or newer and uses only the standard library. It runs balanced, clustered, and overloaded demand through both policies and writes:
+This regenerates balanced, clustered, and overloaded scenarios from seed `20261126`, runs identical inputs through both policies, validates the JSON, and writes `results.json` plus `report.md` under the chosen output directory. The committed reference report is [results/milestone2/report.md](results/milestone2/report.md).
 
-- `results/milestone2/results.json`: complete machine-readable metrics and threshold comparisons;
-- `results/milestone2/report.md`: a concise human-readable summary.
-
-Run its tests with:
-
-```sh
-python3 -m unittest discover -s tests/python -v
-```
-
-See [docs/evaluation.md](docs/evaluation.md) for scenario assumptions, metric definitions, empty-group handling, regression thresholds, and limitations.
-
-## Performance benchmarks
-
-Milestone 3 adds deterministic 1,000-, 10,000-, and 50,000-request workloads, repeated end-to-end wall-clock measurements, output validation, and recorded build/machine metadata:
+## Reproduce performance benchmarks
 
 ```sh
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --parallel
-python3 scripts/run_benchmarks.py --simulator build-release/dispatch_sim
+
+python3 scripts/run_benchmarks.py \
+  --simulator build-release/dispatch_sim \
+  --scenario-dir benchmarks/generated \
+  --output results/local/benchmarks.json \
+  --warmups 1 \
+  --repetitions 5
 ```
 
-See [docs/performance.md](docs/performance.md) for measured results, the `sample` profile, the waiting-queue optimization, reproduction details, and limitations. Benchmark-generated scenarios and release build products are intentionally untracked.
+The benchmark runner generates fixed-seed 1,000-, 10,000-, and 50,000-request workloads, measures actual wall-clock runtime with `time.perf_counter_ns`, reports throughput and sample variability, validates every CLI result, and rejects nondeterministic output. No benchmark threshold runs in CI.
 
-## Roadmap
+Regenerate the README figure from committed results with:
 
-1. **Complete:** deterministic C++ simulator and correctness tests.
-2. **Complete:** Python evaluation of fixed-seed scenarios and operational metrics.
-3. **Complete:** reproducible performance benchmarks and profiling.
-4. CI, a results figure, and a polished final README.
+```sh
+python3 scripts/generate_results_figure.py
+```
+
+## Correctness coverage
+
+The C++ checks cover:
+
+- exact assignment, pickup, and completion times, including travel to pickup;
+- both dispatch policies and deterministic vehicle-ID tie breaks;
+- simultaneous arrivals and completions;
+- FIFO request ordering independent of input order;
+- zero-duration trips reused at the same timestamp;
+- assignments that complete after the horizon and requests left unserved.
+
+Python checks independently cover JSON schema validation, median and nearest-rank p95 calculations, empty groups, utilization clipping, deterministic workload generation, benchmark variability summaries, and figure reproducibility.
+
+## Repository map
+
+```text
+include/dispatch/       C++ data model and simulator interface
+src/                    event loop, scenario parser, JSON CLI
+tests/                  C++ and Python correctness tests
+evaluation/             milestone 2 metrics and fixed-seed scenarios
+benchmarks/             milestone 3 workload definitions
+scripts/                evaluation, benchmark, and figure entry points
+results/                committed machine-readable measurements and reports
+docs/                   design, evaluation, and performance methodology
+.github/workflows/      portable C++/Python CI
+```
+
+## Limitations
+
+- The grid has no road network, traffic, cancellations, capacity constraints, pooling, or vehicle repositioning.
+- All times and coordinates are integers; every vehicle travels at the same fixed speed.
+- Dispatch policies are greedy and have no future knowledge.
+- The three service scenarios and one benchmark machine do not establish general policy superiority or production capacity.
+- Assigned-only wait metrics can hide unmet demand, which is why unserved counts are always reported.
+- Performance workloads use burst arrivals that emphasize queue behavior; wall-clock results include CLI parsing and serialization.
+- Laptop thermal state and background activity were not controlled. No statistical-significance or cross-machine claim is made.
