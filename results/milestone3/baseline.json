@@ -1,0 +1,255 @@
+{
+  "benchmark_scope": "end-to-end CLI wall-clock time including scenario parsing, simulation, and JSON serialization",
+  "build": {
+    "cmake_build_type": "Release",
+    "cmake_cxx_compiler": "/usr/bin/c++",
+    "cmake_cxx_flags_release": "-O3 -DNDEBUG",
+    "compiler_version": "Apple clang version 16.0.0 (clang-1600.0.26.3)",
+    "cxx_standard": "C++17"
+  },
+  "cases": [
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "2ab46a39590198505fd157f72e6e07f58f3062eda45d7b2969cc98a3e538b339",
+      "policy": "first-available",
+      "request_count": 1000,
+      "runtime_samples_seconds": [
+        0.020505709,
+        0.018393041,
+        0.015494875,
+        0.013141083,
+        0.0119235
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.2247260546212072,
+        "maximum": 0.020505709,
+        "mean": 0.0158916416,
+        "median": 0.015494875,
+        "minimum": 0.0119235,
+        "sample_standard_deviation": 0.0035712659182222484
+      },
+      "scenario_seed": 31001,
+      "scenario_sha256": "8df045322209ceb68ba0beb16feea27816f06ddc0b5c7229bb40a26c5e717c97",
+      "simulated_end_time_seconds": 100000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.22305189605134051,
+        "maximum": 83867.9917809368,
+        "mean": 65527.59680346902,
+        "median": 64537.468033785364,
+        "minimum": 48766.906816048155,
+        "sample_standard_deviation": 14616.054710701526
+      },
+      "vehicle_count": 20,
+      "workload": "small"
+    },
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "e5f1c2e2f1bebcbb99e923e5b053db309a461159a33461dcede3e61780efeac3",
+      "policy": "nearest-available",
+      "request_count": 1000,
+      "runtime_samples_seconds": [
+        0.009875666,
+        0.010464291,
+        0.011277084,
+        0.010793084,
+        0.010146625
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.05221737730111607,
+        "maximum": 0.011277084,
+        "mean": 0.01051135,
+        "median": 0.010464291,
+        "minimum": 0.009875666,
+        "sample_standard_deviation": 0.0005488751288940864
+      },
+      "scenario_seed": 31001,
+      "scenario_sha256": "8df045322209ceb68ba0beb16feea27816f06ddc0b5c7229bb40a26c5e717c97",
+      "simulated_end_time_seconds": 100000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.05166744128079893,
+        "maximum": 101258.99357066146,
+        "mean": 95340.8706789655,
+        "median": 95563.09166096394,
+        "minimum": 88675.4058052596,
+        "sample_standard_deviation": 4926.018837465694
+      },
+      "vehicle_count": 20,
+      "workload": "small"
+    },
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "32d339a1d34253ad8342ad7080393e668c53ef599be169a76c361a58e727640a",
+      "policy": "first-available",
+      "request_count": 10000,
+      "runtime_samples_seconds": [
+        0.03634425,
+        0.033712916,
+        0.034863333,
+        0.034300583,
+        0.034749
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.02809495871187224,
+        "maximum": 0.03634425,
+        "mean": 0.0347940164,
+        "median": 0.034749,
+        "minimum": 0.033712916,
+        "sample_standard_deviation": 0.0009775364541782057
+      },
+      "scenario_seed": 31002,
+      "scenario_sha256": "99436d97b9451220cfe680890565de3873d66801633c42e23913d78578dd2aae",
+      "simulated_end_time_seconds": 500000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.02763409668199187,
+        "maximum": 296622.220397666,
+        "mean": 287584.3031654152,
+        "median": 287778.0655558433,
+        "minimum": 275146.6875778149,
+        "sample_standard_deviation": 7947.132437896344
+      },
+      "vehicle_count": 50,
+      "workload": "medium"
+    },
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "53c0cac60bdaf2075523262d43deb60f5ca01cd9163fe8c9cc70dac55c089577",
+      "policy": "nearest-available",
+      "request_count": 10000,
+      "runtime_samples_seconds": [
+        0.034595667,
+        0.034996125,
+        0.036881708,
+        0.034641916,
+        0.035869542
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.02753797965371955,
+        "maximum": 0.036881708,
+        "mean": 0.0353969916,
+        "median": 0.034996125,
+        "minimum": 0.034595667,
+        "sample_standard_deviation": 0.0009747616344836818
+      },
+      "scenario_seed": 31002,
+      "scenario_sha256": "99436d97b9451220cfe680890565de3873d66801633c42e23913d78578dd2aae",
+      "simulated_end_time_seconds": 500000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.027072317338513643,
+        "maximum": 289053.53956609656,
+        "mean": 282678.4548692543,
+        "median": 285745.92186992127,
+        "minimum": 271137.1176193901,
+        "sample_standard_deviation": 7652.76083498116
+      },
+      "vehicle_count": 50,
+      "workload": "medium"
+    },
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "df01377f3310ecbcae4b478a90f555d33156705b58ca788b8cb36b6fd6fe264a",
+      "policy": "first-available",
+      "request_count": 50000,
+      "runtime_samples_seconds": [
+        0.303986875,
+        0.300269875,
+        0.303630625,
+        0.31130525,
+        0.302896167
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.013520607193461943,
+        "maximum": 0.31130525,
+        "mean": 0.30441775839999996,
+        "median": 0.303630625,
+        "minimum": 0.300269875,
+        "sample_standard_deviation": 0.004115912934040599
+      },
+      "scenario_seed": 31003,
+      "scenario_sha256": "8ac5a13f6d588e9efd904a4fa6fab1aa26b00e18beeeb6b8a756b1e865f84b97",
+      "simulated_end_time_seconds": 1500000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.013360134874491211,
+        "maximum": 166516.87086491776,
+        "mean": 164271.71129565773,
+        "median": 164673.7709676025,
+        "minimum": 160614.0596729416,
+        "sample_standard_deviation": 2194.6922189734687
+      },
+      "vehicle_count": 100,
+      "workload": "large"
+    },
+    {
+      "grid_size": [
+        1000,
+        1000
+      ],
+      "output_deterministic_across_runs": true,
+      "output_sha256": "4cf97d65f987d23e303f6c32a4cbce44197266b54b108bdd723628f47e0aff5a",
+      "policy": "nearest-available",
+      "request_count": 50000,
+      "runtime_samples_seconds": [
+        0.302326667,
+        0.304462,
+        0.301409917,
+        0.303789959,
+        0.303260292
+      ],
+      "runtime_seconds": {
+        "coefficient_of_variation": 0.003972987516933705,
+        "maximum": 0.304462,
+        "mean": 0.30304976699999997,
+        "median": 0.303260292,
+        "minimum": 0.301409917,
+        "sample_standard_deviation": 0.0012040129413006678
+      },
+      "scenario_seed": 31003,
+      "scenario_sha256": "8ac5a13f6d588e9efd904a4fa6fab1aa26b00e18beeeb6b8a756b1e865f84b97",
+      "simulated_end_time_seconds": 1500000,
+      "throughput_requests_per_second": {
+        "coefficient_of_variation": 0.003976561507620723,
+        "maximum": 165887.0434578302,
+        "mean": 164991.48787797018,
+        "median": 164874.8659781677,
+        "minimum": 164224.1067850832,
+        "sample_standard_deviation": 656.0987997806074
+      },
+      "vehicle_count": 100,
+      "workload": "large"
+    }
+  ],
+  "machine": {
+    "architecture": "arm64",
+    "chip": "Apple M2",
+    "core_description": "8 (4 performance and 4 efficiency)",
+    "logical_cpu_count": 8,
+    "memory": "24 GB",
+    "model_identifier": "Mac14,2",
+    "model_name": "MacBook Air",
+    "operating_system": "macOS-15.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "measured_at_utc": "2026-11-27T20:25:31+00:00",
+  "measured_runs_per_case": 5,
+  "schema_version": 1,
+  "simulated_time_note": "end_time and trip timestamps are model seconds and are not wall-clock measurements",
+  "warmup_runs_per_case": 1
+}
