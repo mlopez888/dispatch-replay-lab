@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <deque>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
@@ -90,7 +91,7 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
                                    std::nullopt, std::nullopt, std::nullopt});
     }
 
-    std::vector<std::size_t> waiting;
+    std::deque<std::size_t> waiting;
     std::size_t next_request = 0;
     int now = 0;
     while (now <= scenario.end_time) {
@@ -142,7 +143,7 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
             chosen->available = false;
             chosen->completion_time = completion_time;
             chosen->destination = request.dropoff;
-            waiting.erase(waiting.begin());
+            waiting.pop_front();
 
             if (completion_time == now) {
                 chosen->available = true;
