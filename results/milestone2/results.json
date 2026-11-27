@@ -1,0 +1,176 @@
+{
+  "comparisons": [
+    {
+      "first_available_minus_nearest_available": {
+        "median_wait_seconds": 7.5,
+        "p95_wait_seconds": 11,
+        "unserved_at_end_time": 0
+      },
+      "regression_flags": [
+        {
+          "compared_to": "nearest-available",
+          "difference": 7.5,
+          "metric": "median_wait_seconds",
+          "other_value": 12.5,
+          "policy": "first-available",
+          "policy_value": 20.0,
+          "threshold": 5
+        },
+        {
+          "compared_to": "nearest-available",
+          "difference": 11,
+          "metric": "p95_wait_seconds",
+          "other_value": 24,
+          "policy": "first-available",
+          "policy_value": 35,
+          "threshold": 10
+        }
+      ],
+      "scenario": "balanced"
+    },
+    {
+      "first_available_minus_nearest_available": {
+        "median_wait_seconds": 2.0,
+        "p95_wait_seconds": 0,
+        "unserved_at_end_time": 0
+      },
+      "regression_flags": [],
+      "scenario": "clustered"
+    },
+    {
+      "first_available_minus_nearest_available": {
+        "median_wait_seconds": 1.0,
+        "p95_wait_seconds": -2,
+        "unserved_at_end_time": 0
+      },
+      "regression_flags": [],
+      "scenario": "overloaded"
+    }
+  ],
+  "evaluation_seed": 20261126,
+  "metric_definitions": {
+    "assigned_but_not_completed_by_end_time": "assigned by end_time with completion_time > end_time",
+    "completed_by_end_time": "completion_time <= end_time",
+    "p95_method": "nearest-rank percentile",
+    "unserved_at_end_time": "no vehicle assignment by end_time",
+    "vehicle_utilization": "sum of assignment-to-completion busy time clipped to [0,end_time], divided by fleet_size*end_time",
+    "wait_population": "requests assigned by end_time, including pickups after end_time"
+  },
+  "policies": [
+    "first-available",
+    "nearest-available"
+  ],
+  "regression_thresholds": {
+    "median_wait_seconds_difference_greater_than": 5,
+    "p95_wait_seconds_difference_greater_than": 10,
+    "unserved_request_difference_greater_than": 2
+  },
+  "scenarios": [
+    {
+      "assumptions": "Six vehicles, 30 uniformly located requests, and one arrival every four seconds.",
+      "description": "Evenly spread fleet with steady, spatially uniform demand.",
+      "end_time": 120,
+      "name": "balanced",
+      "policies": {
+        "first-available": {
+          "assigned_but_not_completed_by_end_time": 6,
+          "assigned_by_end_time": 28,
+          "busy_vehicle_seconds_within_horizon": 657,
+          "completed_by_end_time": 22,
+          "fleet_capacity_seconds_within_horizon": 720,
+          "median_wait_seconds": 20.0,
+          "p95_wait_seconds": 35,
+          "request_count": 30,
+          "unserved_at_end_time": 2,
+          "vehicle_count": 6,
+          "vehicle_utilization": 0.9125
+        },
+        "nearest-available": {
+          "assigned_but_not_completed_by_end_time": 6,
+          "assigned_by_end_time": 28,
+          "busy_vehicle_seconds_within_horizon": 607,
+          "completed_by_end_time": 22,
+          "fleet_capacity_seconds_within_horizon": 720,
+          "median_wait_seconds": 12.5,
+          "p95_wait_seconds": 24,
+          "request_count": 30,
+          "unserved_at_end_time": 2,
+          "vehicle_count": 6,
+          "vehicle_utilization": 0.8430555555555556
+        }
+      },
+      "scenario_file": "balanced.scenario"
+    },
+    {
+      "assumptions": "Five dispersed vehicles and 36 arrivals; 30 pickups are within two cells of (15,15).",
+      "description": "Demand is concentrated in the northeast while the fleet starts dispersed.",
+      "end_time": 110,
+      "name": "clustered",
+      "policies": {
+        "first-available": {
+          "assigned_but_not_completed_by_end_time": 5,
+          "assigned_by_end_time": 36,
+          "busy_vehicle_seconds_within_horizon": 396,
+          "completed_by_end_time": 31,
+          "fleet_capacity_seconds_within_horizon": 550,
+          "median_wait_seconds": 6.0,
+          "p95_wait_seconds": 23,
+          "request_count": 36,
+          "unserved_at_end_time": 0,
+          "vehicle_count": 5,
+          "vehicle_utilization": 0.72
+        },
+        "nearest-available": {
+          "assigned_but_not_completed_by_end_time": 5,
+          "assigned_by_end_time": 36,
+          "busy_vehicle_seconds_within_horizon": 376,
+          "completed_by_end_time": 31,
+          "fleet_capacity_seconds_within_horizon": 550,
+          "median_wait_seconds": 4.0,
+          "p95_wait_seconds": 23,
+          "request_count": 36,
+          "unserved_at_end_time": 0,
+          "vehicle_count": 5,
+          "vehicle_utilization": 0.6836363636363636
+        }
+      },
+      "scenario_file": "clustered.scenario"
+    },
+    {
+      "assumptions": "Three vehicles, 50 arrivals every two seconds, and deliberately long grid trips.",
+      "description": "Arrival pressure and long trips exceed the small fleet's capacity.",
+      "end_time": 100,
+      "name": "overloaded",
+      "policies": {
+        "first-available": {
+          "assigned_but_not_completed_by_end_time": 3,
+          "assigned_by_end_time": 10,
+          "busy_vehicle_seconds_within_horizon": 294,
+          "completed_by_end_time": 7,
+          "fleet_capacity_seconds_within_horizon": 300,
+          "median_wait_seconds": 51.0,
+          "p95_wait_seconds": 90,
+          "request_count": 50,
+          "unserved_at_end_time": 40,
+          "vehicle_count": 3,
+          "vehicle_utilization": 0.98
+        },
+        "nearest-available": {
+          "assigned_but_not_completed_by_end_time": 3,
+          "assigned_by_end_time": 10,
+          "busy_vehicle_seconds_within_horizon": 294,
+          "completed_by_end_time": 7,
+          "fleet_capacity_seconds_within_horizon": 300,
+          "median_wait_seconds": 50.0,
+          "p95_wait_seconds": 92,
+          "request_count": 50,
+          "unserved_at_end_time": 40,
+          "vehicle_count": 3,
+          "vehicle_utilization": 0.98
+        }
+      },
+      "scenario_file": "overloaded.scenario"
+    }
+  ],
+  "schema_version": 1
+}
