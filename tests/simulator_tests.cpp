@@ -1,7 +1,10 @@
 #include "dispatch/simulator.hpp"
 
 #include <cstdlib>
+#include <cstdint>
 #include <iostream>
+#include <limits>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 
@@ -105,6 +108,72 @@ void deterministic_request_id_order() {
           "second simultaneous request gets second vehicle");
 }
 
+void large_manhattan_distance_does_not_wrap() {
+    const auto coordinate = static_cast<std::int64_t>(std::numeric_limits<std::int32_t>::max()) - 1;
+    dispatch::Scenario scenario{coordinate + 1, coordinate + 1, 0,
+                                {{"car", {0, 0}}},
+                                {{"large", 0, {coordinate, coordinate}, {coordinate, coordinate}}}};
+    const auto result = dispatch::simulate(scenario, dispatch::Policy::FirstAvailable);
+    const auto expected = coordinate * 2;
+    check(request(result, "large").pickup_time == expected,
+          "large Manhattan distance is calculated without 32-bit wraparound");
+    check(request(result, "large").completion_time == expected,
+          "large zero-length trip retains the wide pickup time");
+}
+
+void large_numeric_scenario_parses_and_runs() {
+    std::istringstream input(
+        "grid,2147483647,2147483647\n"
+        "end_time,0\n"
+        "vehicle,car,0,0\n"
+        "request,large,0,2147483646,2147483646,2147483646,2147483646\n");
+    const auto scenario = dispatch::parse_scenario(input);
+    const auto result = dispatch::simulate(scenario, dispatch::Policy::FirstAvailable);
+    check(request(result, "large").pickup_time == 4294967292LL,
+          "CLI-sized large numeric fields parse and simulate without wraparound");
+}
+
+void maximum_event_time_is_representable() {
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    dispatch::Scenario scenario{3, 1, maximum - 2,
+                                {{"car", {0, 0}}},
+                                {{"boundary", maximum - 2, {1, 0}, {2, 0}}}};
+    const auto result = dispatch::simulate(scenario, dispatch::Policy::FirstAvailable);
+    check(request(result, "boundary").pickup_time == maximum - 1,
+          "pickup immediately below the 64-bit boundary is represented");
+    check(request(result, "boundary").completion_time == maximum,
+          "completion at the 64-bit boundary is represented");
+}
+
+void overflowing_event_time_is_rejected() {
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    dispatch::Scenario scenario{3, 1, maximum - 2,
+                                {{"car", {0, 0}}},
+                                {{"overflow", maximum - 2, {2, 0}, {1, 0}}}};
+    try {
+        static_cast<void>(dispatch::simulate(scenario, dispatch::Policy::FirstAvailable));
+        check(false, "event time outside 64-bit range must throw");
+    } catch (const std::overflow_error& error) {
+        check(std::string(error.what()).find("event time") != std::string::npos,
+              "event time overflow has a descriptive error");
+    }
+}
+
+void overflowing_manhattan_distance_is_rejected() {
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    dispatch::Scenario scenario{maximum, maximum, 0,
+                                {{"car", {0, 0}}},
+                                {{"overflow", 0, {maximum - 1, maximum - 1},
+                                  {maximum - 1, maximum - 1}}}};
+    try {
+        static_cast<void>(dispatch::simulate(scenario, dispatch::Policy::NearestAvailable));
+        check(false, "Manhattan distance outside 64-bit range must throw");
+    } catch (const std::overflow_error& error) {
+        check(std::string(error.what()).find("Manhattan distance") != std::string::npos,
+              "distance overflow has a descriptive error");
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -114,6 +183,11 @@ int main() {
     simultaneous_events_and_request_order();
     insufficient_vehicles_at_horizon();
     deterministic_request_id_order();
+    large_manhattan_distance_does_not_wrap();
+    large_numeric_scenario_parses_and_runs();
+    maximum_event_time_is_representable();
+    overflowing_event_time_is_rejected();
+    overflowing_manhattan_distance_is_rejected();
     if (failures != 0) {
         std::cerr << failures << " check(s) failed\n";
         return EXIT_FAILURE;

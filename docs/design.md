@@ -18,6 +18,8 @@ pickup_time = t + distance(vehicle_position, pickup)
 completion_time = pickup_time + distance(pickup, dropoff)
 ```
 
+Coordinates, scenario times, distances, and emitted event times use signed 64-bit integers. Manhattan distance and event-time addition are checked before they are stored. If a required distance or pickup/completion time is greater than `INT64_MAX`, simulation stops with a nonzero exit status and a descriptive error; values are never wrapped, saturated, or emitted partially. Existing inputs within range retain the same output.
+
 The simulator processes dispatch events only through the inclusive `end_time`. A trip assigned on or before that boundary is retained with its actual pickup and completion times, even when they are later than `end_time`. Requests still queued after the final event are unserved.
 
 ## Deterministic event loop
@@ -43,7 +45,7 @@ String IDs use ordinary bytewise lexicographic ordering. These complete ordering
 
 ## Input validation
 
-A scenario must contain exactly one positive `grid,width,height` record and exactly one nonnegative `end_time,seconds` record. Coordinates must be inside the grid. Request times must be between zero and `end_time`, inclusive. Vehicle IDs and request IDs are separately unique and match `[A-Za-z0-9_.-]+`. Unknown records, missing fields, extra fields, and malformed integers are errors.
+A scenario must contain exactly one positive `grid,width,height` record and exactly one nonnegative `end_time,seconds` record. Numeric fields must fit a signed 64-bit integer. Coordinates must be inside the grid. Request times must be between zero and `end_time`, inclusive. Vehicle IDs and request IDs are separately unique and match `[A-Za-z0-9_.-]+`. Unknown records, missing fields, extra fields, malformed integers, and required arithmetic outside the signed 64-bit range are errors.
 
 The CLI accepts:
 

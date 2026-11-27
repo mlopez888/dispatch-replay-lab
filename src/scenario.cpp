@@ -31,8 +31,8 @@ std::vector<std::string> split_csv(const std::string& line) {
     return fields;
 }
 
-int integer(const std::string& text, int line_number, const char* name) {
-    int value{};
+std::int64_t integer(const std::string& text, int line_number, const char* name) {
+    std::int64_t value{};
     const char* begin = text.data();
     const char* end = begin + text.size();
     const auto parsed = std::from_chars(begin, end, value);

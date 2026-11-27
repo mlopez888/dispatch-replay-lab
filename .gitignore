@@ -1,5 +1,6 @@
 /build/
 /build-release/
+/build-sanitize/
 /benchmarks/generated/
 /results/local/
 __pycache__/

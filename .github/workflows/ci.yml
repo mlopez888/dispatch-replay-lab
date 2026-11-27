@@ -30,3 +30,18 @@ jobs:
 
       - name: Run Python tests
         run: python -m unittest discover -s tests/python -v
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure sanitizer build
+        run: cmake -S . -B build-sanitize -DCMAKE_BUILD_TYPE=Debug -DDISPATCH_ENABLE_SANITIZERS=ON
+
+      - name: Build sanitizer targets
+        run: cmake --build build-sanitize --parallel
+
+      - name: Run C++ tests with ASan and UBSan
+        run: ctest --test-dir build-sanitize --output-on-failure

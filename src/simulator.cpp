@@ -1,7 +1,7 @@
 #include "dispatch/simulator.hpp"
 
 #include <algorithm>
-#include <cstdlib>
+#include <cstdint>
 #include <deque>
 #include <limits>
 #include <sstream>
@@ -10,16 +10,37 @@
 namespace dispatch {
 namespace {
 
-int distance(Point left, Point right) {
-    return std::abs(left.x - right.x) + std::abs(left.y - right.y);
+std::uint64_t absolute_difference(std::int64_t left, std::int64_t right) {
+    if (left >= right) {
+        return static_cast<std::uint64_t>(left) - static_cast<std::uint64_t>(right);
+    }
+    return static_cast<std::uint64_t>(right) - static_cast<std::uint64_t>(left);
+}
+
+std::int64_t distance(Point left, Point right) {
+    const auto x_distance = absolute_difference(left.x, right.x);
+    const auto y_distance = absolute_difference(left.y, right.y);
+    const auto maximum = static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
+    if (x_distance > maximum || y_distance > maximum || x_distance > maximum - y_distance) {
+        throw std::overflow_error("Manhattan distance exceeds the supported 64-bit range");
+    }
+    return static_cast<std::int64_t>(x_distance + y_distance);
+}
+
+std::int64_t add_time(std::int64_t time, std::int64_t travel_time) {
+    if (time < 0 || travel_time < 0 ||
+        travel_time > std::numeric_limits<std::int64_t>::max() - time) {
+        throw std::overflow_error("event time exceeds the supported 64-bit range");
+    }
+    return time + travel_time;
 }
 
 struct VehicleState {
     std::string id;
     Point location;
-    int available_since{};
+    std::int64_t available_since{};
     bool available{true};
-    int completion_time{};
+    std::int64_t completion_time{};
     Point destination;
 };
 
@@ -93,7 +114,7 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
 
     std::deque<std::size_t> waiting;
     std::size_t next_request = 0;
-    int now = 0;
+    std::int64_t now = 0;
     while (now <= scenario.end_time) {
         for (auto& vehicle : vehicles) {
             if (!vehicle.available && vehicle.completion_time <= now) {
@@ -123,8 +144,8 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
                         chosen = it;
                     }
                 } else {
-                    const int candidate_distance = distance(it->location, request.pickup);
-                    const int chosen_distance = distance(chosen->location, request.pickup);
+                    const std::int64_t candidate_distance = distance(it->location, request.pickup);
+                    const std::int64_t chosen_distance = distance(chosen->location, request.pickup);
                     if (candidate_distance < chosen_distance ||
                         (candidate_distance == chosen_distance && it->id < chosen->id)) {
                         chosen = it;
@@ -133,8 +154,9 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
             }
             if (chosen == vehicles.end()) break;
 
-            const int pickup_time = now + distance(chosen->location, request.pickup);
-            const int completion_time = pickup_time + distance(request.pickup, request.dropoff);
+            const std::int64_t pickup_time = add_time(now, distance(chosen->location, request.pickup));
+            const std::int64_t completion_time =
+                add_time(pickup_time, distance(request.pickup, request.dropoff));
             auto& request_result = result.requests[request_index];
             request_result.vehicle_id = chosen->id;
             request_result.assignment_time = now;
@@ -152,18 +174,20 @@ SimulationResult simulate(const Scenario& scenario, Policy policy) {
             }
         }
 
-        int next_time = std::numeric_limits<int>::max();
+        std::optional<std::int64_t> next_time;
         if (next_request < ordered_requests.size()) {
             next_time = ordered_requests[next_request]->request_time;
         }
         for (const auto& vehicle : vehicles) {
-            if (!vehicle.available) next_time = std::min(next_time, vehicle.completion_time);
+            if (!vehicle.available && (!next_time || vehicle.completion_time < *next_time)) {
+                next_time = vehicle.completion_time;
+            }
         }
-        if (next_time == std::numeric_limits<int>::max() || next_time > scenario.end_time) break;
-        if (next_time <= now) {
+        if (!next_time || *next_time > scenario.end_time) break;
+        if (*next_time <= now) {
             throw std::logic_error("simulation did not advance");
         }
-        now = next_time;
+        now = *next_time;
     }
     return result;
 }

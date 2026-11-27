@@ -1,14 +1,15 @@
 #pragma once
 
 #include <istream>
+#include <cstdint>
 #include <string>
 #include <vector>
 
 namespace dispatch {
 
 struct Point {
-    int x{};
-    int y{};
+    std::int64_t x{};
+    std::int64_t y{};
 };
 
 struct Vehicle {
@@ -18,15 +19,15 @@ struct Vehicle {
 
 struct Request {
     std::string id;
-    int request_time{};
+    std::int64_t request_time{};
     Point pickup;
     Point dropoff;
 };
 
 struct Scenario {
-    int width{};
-    int height{};
-    int end_time{};
+    std::int64_t width{};
+    std::int64_t height{};
+    std::int64_t end_time{};
     std::vector<Vehicle> vehicles;
     std::vector<Request> requests;
 };

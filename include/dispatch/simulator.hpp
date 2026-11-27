@@ -2,6 +2,7 @@
 
 #include "dispatch/scenario.hpp"
 
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -12,16 +13,16 @@ enum class Policy { FirstAvailable, NearestAvailable };
 
 struct RequestResult {
     std::string request_id;
-    int request_time{};
+    std::int64_t request_time{};
     std::optional<std::string> vehicle_id;
-    std::optional<int> assignment_time;
-    std::optional<int> pickup_time;
-    std::optional<int> completion_time;
+    std::optional<std::int64_t> assignment_time;
+    std::optional<std::int64_t> pickup_time;
+    std::optional<std::int64_t> completion_time;
 };
 
 struct SimulationResult {
     Policy policy;
-    int end_time{};
+    std::int64_t end_time{};
     std::vector<std::string> vehicle_ids;
     std::vector<RequestResult> requests;
 };
