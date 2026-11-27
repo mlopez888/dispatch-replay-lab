@@ -50,6 +50,8 @@ request,r2,4,8,6,3,2
 
 Travel time is Manhattan distance at one grid cell per simulated second. Full ordering and tie rules are in [the simulator design](docs/design.md).
 
+Coordinates and times use checked signed 64-bit arithmetic. If a required Manhattan distance or event time exceeds that range, the CLI fails with a descriptive error instead of wrapping or emitting partial results.
+
 ## Understand request status
 
 These states are deliberately distinct:
@@ -96,6 +98,22 @@ Regenerate the README figure from committed results with:
 python3 scripts/generate_results_figure.py
 ```
 
+## Replay a release regression
+
+Compare a known baseline executable with a candidate on identical scenarios and both policies:
+
+```sh
+python3 scripts/replay_regression.py \
+  --baseline path/to/baseline/dispatch_sim \
+  --candidate build/dispatch_sim \
+  --scenario scenarios/evaluation/balanced.scenario \
+  --scenario scenarios/evaluation/clustered.scenario \
+  --scenario scenarios/evaluation/overloaded.scenario \
+  --output-dir results/local/regression-replay
+```
+
+The report lists every per-request vehicle, assignment, pickup, and completion difference even when aggregate changes remain below the documented thresholds. It also compares the existing wait, assignment, completion, unserved, and utilization metrics and provides a scenario-specific reproduction command. See [release regression replay](docs/regression-replay.md) for thresholds and limitations. This checks deterministic behavior only; runtime benchmarks remain separate.
+
 ## Correctness coverage
 
 The C++ checks cover:
@@ -105,9 +123,10 @@ The C++ checks cover:
 - simultaneous arrivals and completions;
 - FIFO request ordering independent of input order;
 - zero-duration trips reused at the same timestamp;
-- assignments that complete after the horizon and requests left unserved.
+- assignments that complete after the horizon and requests left unserved;
+- large-coordinate Manhattan arithmetic, the exact 64-bit event-time boundary, and rejected overflow.
 
-Python checks independently cover JSON schema validation, median and nearest-rank p95 calculations, empty groups, utilization clipping, deterministic workload generation, benchmark variability summaries, and figure reproducibility.
+Python checks independently cover JSON schema validation, median and nearest-rank p95 calculations, empty groups, utilization clipping, deterministic workload generation, benchmark variability summaries, figure reproducibility, and identical/changed release replay fixtures.
 
 ## Repository map
 
@@ -127,6 +146,7 @@ docs/                   design, evaluation, and performance methodology
 
 - The grid has no road network, traffic, cancellations, capacity constraints, pooling, or vehicle repositioning.
 - All times and coordinates are integers; every vehicle travels at the same fixed speed.
+- Numeric fields and derived distances/event times are limited to the signed 64-bit range; out-of-range scenarios are rejected.
 - Dispatch policies are greedy and have no future knowledge.
 - The three service scenarios and one benchmark machine do not establish general policy superiority or production capacity.
 - Assigned-only wait metrics can hide unmet demand, which is why unserved counts are always reported.

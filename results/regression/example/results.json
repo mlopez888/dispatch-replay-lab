@@ -1,0 +1,419 @@
+{
+  "baseline_executable": "build/dispatch_sim",
+  "candidate_executable": "build/dispatch_sim",
+  "cases": [
+    {
+      "baseline_output_sha256": "457e07f1545caafd0563857cce1e2f5f8bbde538a0535c6bf3d472d41446d553",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "457e07f1545caafd0563857cce1e2f5f8bbde538a0535c6bf3d472d41446d553",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 6,
+          "candidate": 6,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 28,
+          "candidate": 28,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 657,
+          "candidate": 657,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 22,
+          "candidate": 22,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 720,
+          "candidate": 720,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 20.0,
+          "candidate": 20.0,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 35,
+          "candidate": 35,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 30,
+          "candidate": 30,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 2,
+          "candidate": 2,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 6,
+          "candidate": 6,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.9125,
+          "candidate": 0.9125,
+          "difference": 0.0
+        }
+      },
+      "policy": "first-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy first-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/balanced.scenario"
+    },
+    {
+      "baseline_output_sha256": "387074561529eb11393d0b6b0ee4988bcddf5d9f3e69b0921ce40df3470aebd6",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "387074561529eb11393d0b6b0ee4988bcddf5d9f3e69b0921ce40df3470aebd6",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 6,
+          "candidate": 6,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 28,
+          "candidate": 28,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 607,
+          "candidate": 607,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 22,
+          "candidate": 22,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 720,
+          "candidate": 720,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 12.5,
+          "candidate": 12.5,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 24,
+          "candidate": 24,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 30,
+          "candidate": 30,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 2,
+          "candidate": 2,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 6,
+          "candidate": 6,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.8430555555555556,
+          "candidate": 0.8430555555555556,
+          "difference": 0.0
+        }
+      },
+      "policy": "nearest-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/balanced.scenario"
+    },
+    {
+      "baseline_output_sha256": "9dbb8ad23ad7e78faed54bfc8ba1a2a0387342c177308b15a68b6033b28514d6",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "9dbb8ad23ad7e78faed54bfc8ba1a2a0387342c177308b15a68b6033b28514d6",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 36,
+          "candidate": 36,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 396,
+          "candidate": 396,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 31,
+          "candidate": 31,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 550,
+          "candidate": 550,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 6.0,
+          "candidate": 6.0,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 23,
+          "candidate": 23,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 36,
+          "candidate": 36,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.72,
+          "candidate": 0.72,
+          "difference": 0.0
+        }
+      },
+      "policy": "first-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy first-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/clustered.scenario"
+    },
+    {
+      "baseline_output_sha256": "50a796641eb14539dedf71c766ae86299e0dcdd76e75d1e0d01ac969755bf596",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "50a796641eb14539dedf71c766ae86299e0dcdd76e75d1e0d01ac969755bf596",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 36,
+          "candidate": 36,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 376,
+          "candidate": 376,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 31,
+          "candidate": 31,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 550,
+          "candidate": 550,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 4.0,
+          "candidate": 4.0,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 23,
+          "candidate": 23,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 36,
+          "candidate": 36,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.6836363636363636,
+          "candidate": 0.6836363636363636,
+          "difference": 0.0
+        }
+      },
+      "policy": "nearest-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/clustered.scenario"
+    },
+    {
+      "baseline_output_sha256": "9a894cd55058cde89e1c607a59fa3b8c78f27ee3d056388ccbe7262880a2e4f0",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "9a894cd55058cde89e1c607a59fa3b8c78f27ee3d056388ccbe7262880a2e4f0",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 3,
+          "candidate": 3,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 10,
+          "candidate": 10,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 294,
+          "candidate": 294,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 7,
+          "candidate": 7,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 300,
+          "candidate": 300,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 51.0,
+          "candidate": 51.0,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 90,
+          "candidate": 90,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 50,
+          "candidate": 50,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 40,
+          "candidate": 40,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 3,
+          "candidate": 3,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.98,
+          "candidate": 0.98,
+          "difference": 0.0
+        }
+      },
+      "policy": "first-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy first-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/overloaded.scenario"
+    },
+    {
+      "baseline_output_sha256": "6760653ded2903a63b406599e9981a0b35847aff65391e5218517eb8f6f7bcad",
+      "behavioral_differences": [],
+      "candidate_output_sha256": "6760653ded2903a63b406599e9981a0b35847aff65391e5218517eb8f6f7bcad",
+      "metric_flags": [],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 3,
+          "candidate": 3,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 10,
+          "candidate": 10,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 294,
+          "candidate": 294,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 7,
+          "candidate": 7,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 300,
+          "candidate": 300,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 50.0,
+          "candidate": 50.0,
+          "difference": 0.0
+        },
+        "p95_wait_seconds": {
+          "baseline": 92,
+          "candidate": 92,
+          "difference": 0
+        },
+        "request_count": {
+          "baseline": 50,
+          "candidate": 50,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 40,
+          "candidate": 40,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 3,
+          "candidate": 3,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.98,
+          "candidate": 0.98,
+          "difference": 0.0
+        }
+      },
+      "policy": "nearest-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "scenario": "scenarios/evaluation/overloaded.scenario"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "case_count": 6,
+    "cases_with_behavior_differences": 0,
+    "cases_with_metric_flags": 0,
+    "metric_flag_count": 0,
+    "request_behavior_difference_count": 0
+  },
+  "thresholds": {
+    "assigned_but_not_completed_by_end_time_increase": 2,
+    "assigned_by_end_time_decrease": 2,
+    "completed_by_end_time_decrease": 2,
+    "median_wait_seconds_increase": 5,
+    "p95_wait_seconds_increase": 10,
+    "unserved_at_end_time_increase": 2,
+    "vehicle_utilization_absolute_change": 0.05
+  }
+}
