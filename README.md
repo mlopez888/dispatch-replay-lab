@@ -112,7 +112,7 @@ python3 scripts/replay_regression.py \
   --output-dir results/local/regression-replay
 ```
 
-The report lists every per-request vehicle, assignment, pickup, and completion difference even when aggregate changes remain below the documented thresholds. It also compares the existing wait, assignment, completion, unserved, and utilization metrics and provides a scenario-specific reproduction command. See [release regression replay](docs/regression-replay.md) for thresholds and limitations. This checks deterministic behavior only; runtime benchmarks remain separate.
+The report lists every per-request arrival, vehicle, assignment, pickup, and completion difference even when aggregate changes remain below the documented thresholds. It verifies the reported horizon, request IDs and arrivals, and fleet IDs against each scenario; records executable SHA-256 hashes; and compares the existing wait, assignment, completion, unserved, and utilization metrics. Thresholds are validated CLI options whose documented current values remain the defaults and appear in each reproduction command. See [release regression replay](docs/regression-replay.md), the [clean self-comparison](results/regression/example/report.md), and the clearly labeled [changed-fixture example](results/regression/changed-fixture/report.md). This checks deterministic behavior only; runtime benchmarks remain separate.
 
 ## Correctness coverage
 

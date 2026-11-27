@@ -1,0 +1,5 @@
+# Reproducible regression-tool fixture; not a production workload.
+grid,10,10
+end_time,10
+vehicle,vehicle-1,0,0
+request,request-1,0,0,0,1,0

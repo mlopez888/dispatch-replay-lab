@@ -1,0 +1,113 @@
+{
+  "baseline_executable": "tests/fixtures/regression/baseline_simulator.py",
+  "baseline_executable_sha256": "9411411259082e3ec3f46bec5a47e438c7e0aa6171f0857eab9cf1b366ba4270",
+  "candidate_executable": "tests/fixtures/regression/candidate_simulator.py",
+  "candidate_executable_sha256": "42418de8743d4810554a853bbe445eaf26915081c8d737b5d34651744b36c877",
+  "cases": [
+    {
+      "baseline_output_sha256": "834cc3bbb77bb507e66fcb31a6611c9f041ab6f2c7149d7bc4a82f19b5fb7bc5",
+      "behavioral_differences": [
+        {
+          "fields": {
+            "pickup_time": {
+              "baseline": 1,
+              "candidate": 8
+            }
+          },
+          "request_id": "request-1"
+        }
+      ],
+      "candidate_output_sha256": "d2e71288190234c289f1f7a66351d0568070118b3c651219dabf395937b1ae16",
+      "input_contract_differences": [],
+      "metric_flags": [
+        {
+          "baseline": 1,
+          "candidate": 8,
+          "difference": 7,
+          "metric": "median_wait_seconds",
+          "rule": "increase",
+          "threshold": 5
+        }
+      ],
+      "metrics": {
+        "assigned_but_not_completed_by_end_time": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0
+        },
+        "assigned_by_end_time": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0
+        },
+        "busy_vehicle_seconds_within_horizon": {
+          "baseline": 9,
+          "candidate": 9,
+          "difference": 0
+        },
+        "completed_by_end_time": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0
+        },
+        "fleet_capacity_seconds_within_horizon": {
+          "baseline": 10,
+          "candidate": 10,
+          "difference": 0
+        },
+        "median_wait_seconds": {
+          "baseline": 1,
+          "candidate": 8,
+          "difference": 7
+        },
+        "p95_wait_seconds": {
+          "baseline": 1,
+          "candidate": 8,
+          "difference": 7
+        },
+        "request_count": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0
+        },
+        "unserved_at_end_time": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0
+        },
+        "vehicle_count": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0
+        },
+        "vehicle_utilization": {
+          "baseline": 0.9,
+          "candidate": 0.9,
+          "difference": 0.0
+        }
+      },
+      "policy": "first-available",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline tests/fixtures/regression/baseline_simulator.py --candidate tests/fixtures/regression/candidate_simulator.py --scenario tests/fixtures/regression/changed.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
+      "scenario": "tests/fixtures/regression/changed.scenario"
+    }
+  ],
+  "schema_version": 2,
+  "summary": {
+    "case_count": 1,
+    "cases_with_behavior_differences": 1,
+    "cases_with_input_contract_differences": 0,
+    "cases_with_metric_flags": 1,
+    "input_contract_difference_count": 0,
+    "metric_flag_count": 1,
+    "request_behavior_difference_count": 1
+  },
+  "thresholds": {
+    "assigned_but_not_completed_by_end_time_increase": 2,
+    "assigned_by_end_time_decrease": 2,
+    "completed_by_end_time_decrease": 2,
+    "median_wait_seconds_increase": 5,
+    "p95_wait_seconds_increase": 10,
+    "unserved_at_end_time_increase": 2,
+    "vehicle_utilization_absolute_change": 0.05
+  }
+}

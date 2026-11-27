@@ -1,11 +1,14 @@
 {
   "baseline_executable": "build/dispatch_sim",
+  "baseline_executable_sha256": "12af2bfb8267d7ff90e32c9ae17a7589aae2a4de9376ee01ff7258cdc4ded3d1",
   "candidate_executable": "build/dispatch_sim",
+  "candidate_executable_sha256": "12af2bfb8267d7ff90e32c9ae17a7589aae2a4de9376ee01ff7258cdc4ded3d1",
   "cases": [
     {
       "baseline_output_sha256": "457e07f1545caafd0563857cce1e2f5f8bbde538a0535c6bf3d472d41446d553",
       "behavioral_differences": [],
       "candidate_output_sha256": "457e07f1545caafd0563857cce1e2f5f8bbde538a0535c6bf3d472d41446d553",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -65,13 +68,14 @@
         }
       },
       "policy": "first-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy first-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/balanced.scenario"
     },
     {
       "baseline_output_sha256": "387074561529eb11393d0b6b0ee4988bcddf5d9f3e69b0921ce40df3470aebd6",
       "behavioral_differences": [],
       "candidate_output_sha256": "387074561529eb11393d0b6b0ee4988bcddf5d9f3e69b0921ce40df3470aebd6",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -131,13 +135,14 @@
         }
       },
       "policy": "nearest-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/balanced.scenario"
     },
     {
       "baseline_output_sha256": "9dbb8ad23ad7e78faed54bfc8ba1a2a0387342c177308b15a68b6033b28514d6",
       "behavioral_differences": [],
       "candidate_output_sha256": "9dbb8ad23ad7e78faed54bfc8ba1a2a0387342c177308b15a68b6033b28514d6",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -197,13 +202,14 @@
         }
       },
       "policy": "first-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy first-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/clustered.scenario"
     },
     {
       "baseline_output_sha256": "50a796641eb14539dedf71c766ae86299e0dcdd76e75d1e0d01ac969755bf596",
       "behavioral_differences": [],
       "candidate_output_sha256": "50a796641eb14539dedf71c766ae86299e0dcdd76e75d1e0d01ac969755bf596",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -263,13 +269,14 @@
         }
       },
       "policy": "nearest-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/clustered.scenario"
     },
     {
       "baseline_output_sha256": "9a894cd55058cde89e1c607a59fa3b8c78f27ee3d056388ccbe7262880a2e4f0",
       "behavioral_differences": [],
       "candidate_output_sha256": "9a894cd55058cde89e1c607a59fa3b8c78f27ee3d056388ccbe7262880a2e4f0",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -329,13 +336,14 @@
         }
       },
       "policy": "first-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy first-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/overloaded.scenario"
     },
     {
       "baseline_output_sha256": "6760653ded2903a63b406599e9981a0b35847aff65391e5218517eb8f6f7bcad",
       "behavioral_differences": [],
       "candidate_output_sha256": "6760653ded2903a63b406599e9981a0b35847aff65391e5218517eb8f6f7bcad",
+      "input_contract_differences": [],
       "metric_flags": [],
       "metrics": {
         "assigned_but_not_completed_by_end_time": {
@@ -395,15 +403,17 @@
         }
       },
       "policy": "nearest-available",
-      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy nearest-available --output-dir results/local/regression-replay",
+      "reproduce_command": "python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05",
       "scenario": "scenarios/evaluation/overloaded.scenario"
     }
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "summary": {
     "case_count": 6,
     "cases_with_behavior_differences": 0,
+    "cases_with_input_contract_differences": 0,
     "cases_with_metric_flags": 0,
+    "input_contract_difference_count": 0,
     "metric_flag_count": 0,
     "request_behavior_difference_count": 0
   },

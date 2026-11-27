@@ -1,13 +1,29 @@
 # Release regression replay
 
-Baseline: `build/dispatch_sim`  
-Candidate: `build/dispatch_sim`
+- Baseline: `build/dispatch_sim`
+- Baseline executable SHA-256: `12af2bfb8267d7ff90e32c9ae17a7589aae2a4de9376ee01ff7258cdc4ded3d1`
+- Candidate: `build/dispatch_sim`
+- Candidate executable SHA-256: `12af2bfb8267d7ff90e32c9ae17a7589aae2a4de9376ee01ff7258cdc4ded3d1`
 
-Cases: 6 · behavioral differences: 0 requests in 0 cases · metric flags: 0 in 0 cases
+Cases: 6 · request behavior differences: 0 across 0 cases · metric flags: 0 in 0 cases · input contract differences: 0 in 0 cases
 
-Metric flags use strict thresholds: median wait increase > 5 s, p95 wait increase > 10 s, assigned or completed decrease > 2 requests, completes-later or unserved increase > 2 requests, or absolute utilization change > 0.05. A null/non-null change is always flagged. Behavioral differences are always reported and do not use thresholds.
+## Effective metric thresholds
+
+| Threshold | Value |
+|---|---:|
+| median_wait_seconds_increase | 5 |
+| p95_wait_seconds_increase | 10 |
+| assigned_by_end_time_decrease | 2 |
+| completed_by_end_time_decrease | 2 |
+| assigned_but_not_completed_by_end_time_increase | 2 |
+| unserved_at_end_time_increase | 2 |
+| vehicle_utilization_absolute_change | 0.05 |
+
+Metric comparisons use strict thresholds (equality does not flag). A null/non-null change is always flagged. Exact request behavior and scenario input contract differences are always reported and do not use thresholds.
 
 ## scenarios/evaluation/balanced.scenario — first-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -30,10 +46,12 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy first-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
 
 ## scenarios/evaluation/balanced.scenario — nearest-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -56,10 +74,12 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy nearest-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/balanced.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
 
 ## scenarios/evaluation/clustered.scenario — first-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -82,10 +102,12 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy first-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
 
 ## scenarios/evaluation/clustered.scenario — nearest-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -108,10 +130,12 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy nearest-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/clustered.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
 
 ## scenarios/evaluation/overloaded.scenario — first-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -134,10 +158,12 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy first-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy first-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
 
 ## scenarios/evaluation/overloaded.scenario — nearest-available
+
+Scenario input contract: identical to supplied scenario.
 
 Request behavior: identical.
 
@@ -160,5 +186,5 @@ Request behavior: identical.
 Reproduce:
 
 ```sh
-python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy nearest-available --output-dir results/local/regression-replay
+python3 scripts/replay_regression.py --baseline build/dispatch_sim --candidate build/dispatch_sim --scenario scenarios/evaluation/overloaded.scenario --policy nearest-available --output-dir results/local/regression-replay --median-wait-increase 5 --p95-wait-increase 10 --assigned-decrease 2 --completed-decrease 2 --completes-later-increase 2 --unserved-increase 2 --utilization-change 0.05
 ```
