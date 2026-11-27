@@ -1,0 +1,10 @@
+# A 10x10 city replayed through second 8.
+grid,10,10
+end_time,8
+
+vehicle,car-a,0,0
+vehicle,car-b,9,9
+
+request,ride-1,0,1,0,4,0
+request,ride-2,1,8,9,8,6
+request,ride-3,3,4,1,6,1
